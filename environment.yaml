@@ -1,0 +1,33 @@
+name: cachequant
+channels:
+  - pytorch
+  - defaults
+dependencies:
+  - python=3.8.5
+  - pip=20.3
+  - cudatoolkit=11.0
+  - pytorch=1.7.0
+  - torchvision=0.8.1
+  - numpy=1.19.2
+  - pip:
+    - albumentations==0.4.3
+    - opencv-python==4.1.2.30
+    - pudb==2019.2
+    - imageio==2.9.0
+    - imageio-ffmpeg==0.4.2
+    - pytorch-lightning==1.4.2
+    # PL 1.4.x 需要 torchmetrics 仍导出 get_num_classes；0.8+ 已移除。与 0.6.x 相比 0.7.3 对依赖更稳。
+    - torchmetrics==0.7.3
+    # 4.3.1 在较新 packaging 下解析 tokenizers 版本范围会异常；4.30.x 与 LDM/CLIP 一般可共用
+    - transformers==4.30.2
+    - omegaconf==2.1.1
+    - test-tube>=0.7.5
+    - streamlit>=0.73.1
+    - einops==0.3.0
+    - torch-fidelity==0.3.0
+    # 配对评估 LPIPS（scripts/eval_paired_folders.py）
+    - lpips==0.1.4
+    # # 非 editable 的 git 安装；创建完成后请在仓库根目录执行: pip install -e ./mainldm
+    # - git+https://github.com/CompVis/taming-transformers.git@master#egg=taming-transformers
+    # - git+https://github.com/openai/CLIP.git@main#egg=clip
+    

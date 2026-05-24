@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+*.so
+
+# Checkpoints & calibration artifacts (download / generate locally)
+*.pth
+*.pt
+*.ckpt
+*.zip
+calibration/*
+!calibration/.gitkeep
+
+# Pretrained weights (see mainldm/models/README.md)
+mainldm/models/ldm/
+mainldm/models/first_stage_models/
+mainldm_origin/models/
+
+# Experiment outputs
+eval_samples*/
+_compare*/
+_对比实验结果/
+figures/*
+!figures/.gitkeep
+eval_matrix*.csv
+
+# Local caches & secrets
+my_hug_cache/
+.DS_Store
+.env
+*.log
